@@ -153,3 +153,13 @@ main .rp-grid article#single-cell-osteosarcoma {
 @media(max-width:740px) {
   main .rp-grid article#single-cell-osteosarcoma {grid-template-columns:1fr}
 }
+
+/* Keep the single-cell funding credit legible on both page backgrounds. */
+main #single-cell-osteosarcoma .rp-copy > p {
+  color:#e5cf9e;
+}
+
+.rp-project .rp-detail-copy > p:last-child {
+  color:#634f31;
+  font-weight:600;
+}
