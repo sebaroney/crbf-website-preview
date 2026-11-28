@@ -46,3 +46,110 @@ main .rp-home-photo img {display:block;width:100%;height:auto;aspect-ratio:1.85;
   main .content-grid.rp-grid,.rp-detail-body {grid-template-columns:1fr}
   main .initiative-grid.rp-highlights {grid-template-columns:1fr}
 }
+
+/* Research portfolio photography and project pages */
+main .content-grid.rp-grid {
+  align-items:stretch;
+  column-gap:clamp(20px,3.5vw,48px);
+  row-gap:clamp(24px,4vw,52px);
+}
+
+main .rp-grid article.rp-card,
+main .rp-grid article.rp-text {
+  border-radius:0;
+  box-shadow:0 12px 32px rgb(53 43 28 / 6%);
+}
+
+.rp-grid .rp-figure {
+  display:grid;
+  padding:clamp(12px,2.3vw,28px) clamp(12px,2.3vw,28px) 0;
+  background:linear-gradient(145deg,#f8f5ee,#ebe4d7);
+}
+
+.rp-grid .rp-figure a {
+  aspect-ratio:3 / 2;
+  background:#ded6c9;
+  box-shadow:0 5px 15px rgb(50 38 16 / 12%);
+}
+
+main .rp-grid .rp-figure img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.rp-grid .rp-figure figcaption {
+  padding:9px 0 10px;
+  color:#53483a;
+  letter-spacing:.025em;
+}
+
+.rp-grid .rp-copy {border-top:1px solid var(--warm-gold,#a3947a)}
+.rp-grid .rp-copy h3,
+.rp-grid .rp-copy h3 a {color:#634f31}
+.rp-grid .rp-copy h3 a:focus-visible,
+.rp-grid .rp-figure a:focus-visible,
+.rp-project .rp-back:focus-visible {
+  outline:2px solid #936c35;
+  outline-offset:3px;
+}
+
+main .rp-grid article#single-cell-osteosarcoma {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:center;
+  background:#1e1c18;
+  color:#f7f3e9;
+}
+
+#single-cell-osteosarcoma .rp-figure {background:#29251e}
+#single-cell-osteosarcoma .rp-figure figcaption,
+#single-cell-osteosarcoma .rp-copy h3 a {color:#e5cf9e}
+#single-cell-osteosarcoma .rp-copy {
+  border:0;
+  padding:clamp(24px,4vw,62px);
+}
+#single-cell-osteosarcoma .rp-copy dl {
+  grid-template-columns:1fr;
+  border-color:#796c50;
+}
+#single-cell-osteosarcoma .rp-copy :is(dt,dd) {color:#f7f3e9}
+#single-cell-osteosarcoma :is(.rp-figure a,.rp-copy h3 a):focus-visible {outline-color:#e5cf9e}
+
+.rp-project {max-width:1440px}
+.rp-project article {
+  background:#f6f1e8;
+  border:1px solid #d8cebb;
+}
+.rp-project .rp-back {margin-bottom:clamp(18px,3vw,35px)}
+.rp-project .rp-project-heading {
+  padding:clamp(24px,5vw,62px);
+  border-top:3px solid var(--warm-gold,#a3947a);
+  background:#1e1c18;
+}
+.rp-project .rp-project-heading .eyebrow {color:#e5cf9e}
+.rp-project .rp-project-heading h1 {
+  max-width:28ch;
+  margin:13px 0 0;
+  color:#fff9ee;
+  font-size:clamp(2.15rem,5.2vw,5.05rem);
+  overflow-wrap:anywhere;
+}
+.rp-project .rp-detail-body {padding:clamp(18px,4.5vw,56px)}
+.rp-project figure {
+  padding:clamp(8px,1.4vw,18px);
+  background:#fffdfa;
+  border:1px solid #d8cebb;
+}
+.rp-project .rp-detail-copy h2 {
+  margin:0 0 .5em;
+  color:#634f31;
+  font-size:clamp(1.6rem,3vw,2.8rem);
+  line-height:1.12;
+}
+.rp-project .rp-detail-copy p:last-child {margin-bottom:0}
+
+@media(max-width:740px) {
+  main .rp-grid article#single-cell-osteosarcoma {grid-template-columns:1fr}
+}
