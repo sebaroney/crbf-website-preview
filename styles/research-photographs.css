@@ -163,3 +163,36 @@ main #single-cell-osteosarcoma .rp-copy > p {
   color:#634f31;
   font-weight:600;
 }
+
+
+/* Inset player and caption for the Research hero. */
+.inner-hero .research-video-frame {
+  align-self:center;
+  min-width:0;
+  margin:0;
+  padding:clamp(9px,1.5vw,20px);
+  border:1px solid var(--warm-gold,#a3947a);
+  border-radius:5px;
+  background:linear-gradient(145deg,#373129,#1b1916 62%);
+  box-shadow:0 14px 32px rgb(43 34 23 / 16%);
+}
+
+.research-video-frame video {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  background:#12110f;
+  border:1px solid rgb(229 207 158 / 32%);
+  border-radius:2px;
+}
+
+.research-video-frame figcaption {
+  margin:clamp(9px,1.4vw,16px) 0 0;
+  padding:clamp(7px,1vw,12px) 0 0;
+  border-top:1px solid rgb(229 207 158 / 36%);
+  color:#ebd9b2;
+  font-size:clamp(.78rem,1.2vw,.91rem);
+  line-height:1.45;
+}
