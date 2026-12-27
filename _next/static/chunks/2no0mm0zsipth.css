@@ -62,7 +62,13 @@ h1, h2, h3, h4, h5, h6,
 
 /* Shared header wordmark */
 .site-header .brand-name {
+  width: max-content;
+  padding-inline-end: .1em;
   --brand-name-increase: .0625rem;
+}
+
+@media (min-width: 901px) and (max-width: 925px) {
+  .site-header .brand-name { --brand-name-size: 1.03rem; }
 }
 
 /* Shared sizes for matching content roles across the site. */
