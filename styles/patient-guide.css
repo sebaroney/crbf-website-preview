@@ -1,0 +1,106 @@
+/* Patient information and service directory */
+.patient-guide { --serif:var(--font-cormorant),Georgia,serif; --taupe:#705a38; --night:#282724; --paper:#f8f5ef; --rule:#d9d1c1; color:var(--night); line-height:1.72; }
+.patient-guide a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.19em; color:#68512d; }
+.patient-guide :is(a,button):hover { color:#15120d; }
+.patient-guide :is(a,button,input,select,summary):focus-visible { outline:3px solid #366791; outline-offset:4px; }
+.patient-guide .guide-top { background:var(--paper); border-bottom:1px solid var(--rule); }
+.patient-guide .frame { width:min(89%,1170px); margin:auto; }
+.patient-guide .lead { padding:clamp(44px,5vw,80px) 0; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:5%; }
+.patient-guide .lead > div { min-width:0; }
+.patient-guide .lead img { width:100%; height:clamp(290px,28vw,390px); object-fit:cover; object-position:center; display:block; }
+.patient-guide .tag,.patient-guide .small-label { font:700 .75rem/1.5 var(--font-manrope),sans-serif; text-transform:uppercase; letter-spacing:.16em; color:var(--taupe); margin:0 0 1rem; }
+.patient-guide h1 { margin:0; font:500 clamp(3.3rem,5.9vw,6.4rem)/.94 var(--serif); letter-spacing:-.045em; }
+.patient-guide h1 em { color:var(--taupe); }
+.patient-guide h2 { font:500 clamp(2.25rem,3.3vw,3.38rem)/1.04 var(--serif); letter-spacing:-.025em; margin:0 0 1.2rem; text-wrap:pretty; }
+.patient-guide h3 { font:600 clamp(1.6rem,2vw,1.9rem)/1.14 var(--serif); margin:1.6rem 0 .65rem; }
+.patient-guide .intro { font-size:clamp(1.05rem,1.25vw,1.21rem); margin:1.3rem 0 0; max-width:60ch; }
+.patient-guide .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.7rem; margin-top:1.6rem; font-size:.99rem; font-weight:700; }
+.patient-guide .primary { display:inline-flex; padding:.85rem 1.2rem; color:white; background:var(--night); border:1px solid var(--night); text-decoration:none; line-height:1.45; }
+.patient-guide .primary:hover { background:#564329; color:#fff; }
+.patient-guide .guide-grid { display:grid; grid-template-columns:minmax(208px,27%) minmax(0,1fr); gap:8%; align-items:start; padding:clamp(46px,5.7vw,88px) 0 5rem; }
+.patient-guide .contents { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; padding-right:.35rem; }
+.patient-guide .contents a { display:block; padding:.64rem .2rem; border-bottom:1px solid var(--rule); font-size:.95rem; font-weight:600; text-decoration:none; color:var(--night); }
+.patient-guide .contents a:hover { color:var(--taupe); background:var(--paper); }
+.patient-guide .contents .accent { padding:.9rem; margin-top:1rem; background:var(--night); color:white; }
+.patient-guide .contents .accent:hover { background:#57462c; color:white; }
+.patient-guide .guide-body { min-width:0; font-size:1.06rem; }
+.patient-guide .guide-body p { margin:0 0 1em; }
+.patient-guide .guide-body section { padding:clamp(34px,4vw,56px) 0; border-top:1px solid var(--rule); scroll-margin-top:1.5rem; }
+.patient-guide .guide-body section:first-child { border:0; padding-top:0; }
+.patient-guide ul, .patient-guide ol { margin:.6rem 0 1.25rem; padding-left:1.25rem; }
+.patient-guide li { padding-left:.3rem; margin:.55rem 0; }
+.patient-guide li::marker { color:#725b37; }
+.patient-guide .note { background:var(--paper); border-left:3px solid #95784b; margin:1.3rem 0; padding:1.3rem 1.45rem; }
+.patient-guide .note h3 { margin-top:0; }
+.patient-guide .note > :last-child, .patient-guide .guide-body section > :last-child { margin-bottom:0; }
+.patient-guide .sources { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; font-size:.91rem; margin:1.4rem 0 0; color:var(--taupe); }
+.patient-guide .sources a { font-weight:600; }
+.patient-guide .sources a::after,.patient-guide .service-list a.external::after { content:" ↗"; font-size:.82em; }
+.patient-guide .stamp,.patient-guide .fineprint { font-size:.93rem; color:#595448; }
+.patient-guide .stamp { margin-top:1.4rem; }
+.patient-guide details { border-top:1px solid var(--rule); padding:1rem 0; }
+.patient-guide summary { font-weight:700; cursor:pointer; }
+.patient-guide details[open] summary { margin-bottom:.9rem; }
+.patient-guide .directory-top { padding:clamp(46px,5vw,82px) 0; }
+.patient-guide .directory-top .intro { max-width:68ch; }
+.patient-guide .directory-top h1 { font-size:clamp(3.2rem,5.6vw,5.6rem); }
+.patient-guide .find-services { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) auto; align-items:end; gap:1rem; margin-top:1.7rem; }
+.patient-guide .find-services[hidden],.patient-guide [hidden] { display:none !important; }
+.patient-guide label { display:block; font-size:.9rem; font-weight:700; }
+.patient-guide :is(input,select,button) { font:inherit; border:1px solid #918774; border-radius:0; padding:0 .9rem; background:white; color:#292721; font-size:1rem; height:3.25rem; margin-top:.3rem; width:100%; }
+.patient-guide button { cursor:pointer; background:var(--night); color:white; border-color:var(--night); padding-inline:1.4rem; }
+.patient-guide button:hover { color:white; background:#614d2c; }
+.patient-guide .result { font-size:.95rem; margin:1rem 0 0; }
+.patient-guide .service-list { display:block; list-style:none; padding:0; margin:0; }
+.patient-guide .service-list li { padding:1.15rem 0; border-top:1px solid #e8e1d6; margin:0; }
+.patient-guide .service-list li:first-child { border:none; padding-top:.55rem; }
+.patient-guide .service-list a { font-weight:700; font-size:1.09rem; }
+.patient-guide .service-list span { display:block; font-size:.98rem; margin:.35rem 0 0; }
+.patient-guide .service-list small { display:block; letter-spacing:.08em; text-transform:uppercase; font-size:.74rem; font-weight:700; color:#6d6353; margin-bottom:.18rem; }
+@media(max-width:900px) {
+ .patient-guide .lead { grid-template-columns:1fr; gap:1.7rem; }
+ .patient-guide .lead img { height:clamp(167px,47vw,310px); object-position:center 33%; }
+ .patient-guide .guide-grid { display:block; padding-top:2rem; }
+ .patient-guide .contents { max-height:none; position:static; padding:0 0 2.4rem; }
+ .patient-guide .contents nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1rem; }
+ .patient-guide .contents a { font-size:.9rem; }
+ .patient-guide .guide-body { font-size:1rem; }
+ .patient-guide .find-services { grid-template-columns:1fr; gap:.75rem; }
+}
+@media(max-width:480px) {
+ .patient-guide .frame { width:88%; }
+ .patient-guide h1 { font-size:clamp(2.65rem,12.2vw,3.7rem); }
+ .patient-guide .guide-actions { flex-direction:column; align-items:flex-start; }
+ .patient-guide .note { padding:1rem; }
+ .patient-guide .contents nav { grid-template-columns:1fr; }
+ .patient-guide .sources { flex-direction:column; }
+}
+@media print {
+ .site-header,.site-footer,.patient-guide .contents,.patient-guide .guide-actions,.patient-guide .find-services,.patient-guide .lead img { display:none !important; }
+ .patient-guide .lead,.patient-guide .guide-grid { display:block; padding:1rem 0; }
+ .patient-guide .guide-body section { padding:1rem 0; }
+ .patient-guide .service-list li { break-inside:avoid; }
+ .patient-guide .sources a::after,.patient-guide .service-list a.external::after { content:" (" attr(href) ")"; overflow-wrap:anywhere; font-weight:400; }
+}
+.patient-guide .numbers { background:var(--night); color:white; }
+.patient-guide .numbers .frame { display:grid; grid-template-columns:repeat(3,1fr); gap:3.4%; padding-block:2.6rem; }
+.patient-guide .number { display:flex; flex-direction:column; align-items:flex-start; border-left:1px solid #ffffff4d; padding:0 0 0 clamp(18px,3vw,48px); }
+.patient-guide .number:first-child { border:0; padding-left:0; }
+.patient-guide .number strong { display:block; font:500 clamp(3.3rem,5vw,5.1rem)/1 var(--serif); color:#e6d0a2; }
+.patient-guide .number p { font-size:1rem; margin:12px 0; line-height:1.48; max-width:29ch; }
+.patient-guide .number a { font-size:.84rem; margin-top:auto; color:#eadab9; }
+.patient-guide .number a:hover { color:white; }
+.patient-guide .number strong,.patient-guide .numbers p { text-wrap:pretty; }
+.patient-guide .cluster { margin:1rem 0 1.5rem; }
+.patient-guide .cluster a { font-size:1rem; }
+@media(max-width:720px) {
+ .patient-guide .numbers .frame { grid-template-columns:1fr; padding-block:1.6rem; gap:0; }
+ .patient-guide .number { display:grid; grid-template-columns:28% 1fr; gap:6px 5%; align-items:center; padding:1.15rem 0; border-left:0; border-top:1px solid #ffffff47; }
+ .patient-guide .number p { margin:0; font-size:.94rem; }
+ .patient-guide .number strong { grid-row:span 2; font-size:clamp(2.2rem,11vw,3.5rem); }
+ .patient-guide .number a { line-height:1.4; }
+}
+@media print{.patient-guide .number strong,.patient-guide .number a,.patient-guide .numbers { color:#222; background:white; }}
+
+.patient-guide .service-list a,.patient-guide .sources a { overflow-wrap:anywhere; }
+.patient-guide .contents { scrollbar-width:thin; }
