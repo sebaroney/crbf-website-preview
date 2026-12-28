@@ -754,3 +754,70 @@ crbf-news-post { display:block; }
     pointer-events:none;
   }
 }
+
+/* The anniversary seal sits beside the wordmark in both navigation layouts. */
+.site-header .anniversary-seal {
+  --seal-size: 110px;
+  flex: 0 0 var(--seal-size);
+  width: var(--seal-size);
+  height: var(--seal-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: #55472d;
+  background: #fcfaf5;
+  border-radius: 50%;
+  border: 1px solid #ba9f67;
+  box-shadow: inset 0 0 0 4px #fcfaf5, inset 0 0 0 5px #e5d9bf;
+  margin-left: clamp(18px,2vw,34px);
+  margin-right: auto;
+  font-size: var(--seal-size);
+}
+.site-header .anniversary-seal span {
+  font: 500 .405em/.83 var(--font-cormorant),Georgia,serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.06em;
+  padding-right: .05em;
+  color: #886c37;
+}
+.site-header .anniversary-seal small {
+  margin: .32em 0 .56em;
+  font: 700 .084em/1.23 var(--font-manrope),Arial,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+@media (min-width:1101px) and (max-width:1750px) {
+  .site-header { padding-inline:clamp(22px,7vw - 58px,68px); }
+  .site-header .brand { width:clamp(198px,17.8vw,300px); }
+  .site-header .brand-name { font-size:clamp(1.03rem,1.465vw,1.5625rem); }
+  .site-header .anniversary-seal {
+    --seal-size:clamp(96px,8.15vw,110px);
+    margin-left:clamp(12px,3.1vw - 22px,30px);
+  }
+  .site-header .site-nav { gap:clamp(7px,3.6vw - 35px,19px); }
+  .site-header .site-nav a { font-size:clamp(.7rem,.855vw + .056rem,.875rem); }
+}
+@media (max-width:1100px) {
+  .site-header { height:116px; padding-block:7px; }
+  .site-header .anniversary-seal { --seal-size:98px; margin-left:26px; }
+  .site-header .site-nav { top:100%; max-height:calc(100dvh - 116px); }
+}
+@media (max-width:445px) {
+  .site-header { padding-inline:clamp(10px,7vw - 12px,18px); }
+  .site-header .brand { width:clamp(151px,47.5vw,190px); }
+  .site-header .brand-name { font-size:clamp(.785rem,3.96vw,1.0625rem); }
+  .site-header .anniversary-seal {
+    --seal-size:clamp(88px,26vw,98px);
+    margin-left:clamp(8px,13vw - 35px,22px);
+  }
+  .site-header .menu-button { padding:10px; }
+}
+@media (max-width:340px) {
+  .site-header .menu-button { padding-inline:8px; }
+}
+@media (forced-colors:active) {
+  .site-header .anniversary-seal { border:2px solid CanvasText; }
+}
