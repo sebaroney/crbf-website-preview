@@ -755,39 +755,86 @@ crbf-news-post { display:block; }
   }
 }
 
-/* The anniversary seal sits beside the wordmark in both navigation layouts. */
+/* The gold anniversary medallion shares one layout across the site. */
 .site-header .anniversary-seal {
   --seal-size: 110px;
   flex: 0 0 var(--seal-size);
   width: var(--seal-size);
   height: var(--seal-size);
+  margin-left: clamp(18px,2vw,34px);
+  margin-right: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   text-align: center;
-  color: #55472d;
-  background: #fcfaf5;
-  border-radius: 50%;
-  border: 1px solid #ba9f67;
-  box-shadow: inset 0 0 0 4px #fcfaf5, inset 0 0 0 5px #e5d9bf;
-  margin-left: clamp(18px,2vw,34px);
-  margin-right: auto;
   font-size: var(--seal-size);
+  color: #fff;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 25deg, #b57b21, #fff2ab 9%, #c08c30 17%, #916013 28%, #ffdb77 42%, #fff1b1 46%, #a2680d 57%, #efc963 72%, #ffeb9a 80%, #b57b21);
+  box-shadow: 0 .018em .043em #80520d30, inset 0 0 0 .006em #9765177a;
+}
+.site-header .anniversary-seal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .034em;
+  border-radius: inherit;
+  border: .013em solid white;
+  background:
+    radial-gradient(ellipse 52% 49% at 13% 2%, #ffdf80, transparent 94%),
+    radial-gradient(ellipse 70% 30% at 90% 100%, #edbd49, transparent),
+    linear-gradient(146deg,#d5a235 3%,#98620f 41%,#82530c 74%,#c5902a);
+  box-shadow: inset 0 0 .055em #7e450850;
 }
 .site-header .anniversary-seal span {
-  font: 500 .405em/.83 var(--font-cormorant),Georgia,serif;
+  font: 600 .53em/.78 var(--font-cormorant),Georgia,serif;
   font-variant-numeric: lining-nums;
-  letter-spacing: -.06em;
-  padding-right: .05em;
-  color: #886c37;
+  letter-spacing: -.075em;
+  padding-right: .075em;
+  color: inherit;
+  text-shadow: 0 .017em .035em #62380785;
 }
 .site-header .anniversary-seal small {
-  margin: .32em 0 .56em;
-  font: 700 .084em/1.23 var(--font-manrope),Arial,sans-serif;
+  position: relative;
+  margin: .18em 0 1.04em;
+  font: 800 .082em/1.19 var(--font-manrope),Arial,sans-serif;
+  color: inherit;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .035em;
   white-space: nowrap;
+}
+.site-header .anniversary-seal small::before,
+.site-header .anniversary-seal small::after {
+  content: "";
+  position: absolute;
+  top: .48em;
+  width: 1.22em;
+  height: 1px;
+  background: #ffe69b;
+}
+.site-header .anniversary-seal small::before { left: .36em; }
+.site-header .anniversary-seal small::after { right: .36em; }
+.site-header .anniversary-seal::after {
+  content: "";
+  position: absolute;
+  width: .114em;
+  height: .148em;
+  right: 14.8%;
+  top: 21%;
+  background: #fff;
+  clip-path: polygon(50% 0,57% 31%,66% 42%,100% 50%,66% 58%,57% 69%,50% 100%,43% 69%,34% 58%,0 50%,34% 42%,43% 31%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .anniversary-seal::after { animation: anniversary-glint 1.15s ease-out .2s both; }
+  @keyframes anniversary-glint {
+    from { transform: scale(.35) rotate(-22deg); opacity: .45; }
+    48% { transform: scale(1.22) rotate(4deg); opacity: 1; }
+    to { transform: none; }
+  }
 }
 @media (min-width:1101px) and (max-width:1750px) {
   .site-header { padding-inline:clamp(22px,7vw - 58px,68px); }
@@ -818,8 +865,16 @@ crbf-news-post { display:block; }
 @media (max-width:340px) {
   .site-header .menu-button { padding-inline:8px; }
 }
-@media (forced-colors:active) {
-  .site-header .anniversary-seal { border:2px solid CanvasText; }
+@media (forced-colors:active), print {
+  .site-header .anniversary-seal {
+    border: 2px solid currentColor;
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .site-header .anniversary-seal span { text-shadow: none; }
+  .site-header .anniversary-seal::before, .site-header .anniversary-seal::after,
+  .site-header .anniversary-seal small::before, .site-header .anniversary-seal small::after { display: none; }
 }
 
 /* Foundation vision, between the three pillars and Our impact. */
