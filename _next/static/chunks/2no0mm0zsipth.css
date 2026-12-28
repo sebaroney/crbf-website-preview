@@ -858,3 +858,76 @@ crbf-news-post { display:block; }
   margin-top: .48em;
 }
 .home-vision + .impact { padding-top: clamp(52px, 6.3vw, 96px); }
+
+/* Home page support programmes */
+main .support-feature:has(+ .fergus-support) {
+  padding-block:clamp(48px,5.4vw,82px);
+  border-bottom:0;
+}
+main .fergus-support {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
+  align-items:center;
+  gap:clamp(32px,6vw,84px);
+  max-width:none;
+  padding:clamp(46px,5vw,80px) max(24px,50vw - 588px);
+  background:var(--crbf-paper);
+  border-block:1px solid var(--crbf-rule);
+}
+.fergus-support .support-copy { max-width:670px; }
+.fergus-support .support-copy h2 { text-wrap:balance; }
+.fergus-support .support-copy > p { max-width:60ch; }
+.fergus-support img {
+  display:block;
+  justify-self:center;
+  width:min(100%,300px);
+  height:auto;
+  border-radius:50%;
+  outline:3px solid #d8b968;
+  outline-offset:5px;
+}
+.fergus-support .button-row { gap:1.4rem; flex-wrap:wrap; }
+.fergus-support .text-link { text-decoration:underline; text-underline-offset:.25em; }
+@media (max-width:760px) {
+  main .fergus-support { grid-template-columns:1fr; gap:38px; }
+  .fergus-support img { grid-row:1; width:min(60vw,240px); }
+}
+
+/* Compact text links in the home page Dedication Wall preview. */
+main .dedication-preview {
+  align-items:center;
+  gap:clamp(36px,5vw,70px);
+  padding-block:clamp(48px,5vw,78px);
+}
+main .dedication-preview .eyebrow { color: #d8bf8c; }
+main .dedication-preview .dedication-names {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.75rem 1.5rem;
+}
+main .dedication-preview .dedication-names a {
+  display:block;
+  text-align:left;
+  min-height:0;
+  padding:.15em 0;
+  border:0;
+  background:none;
+  color:#e8d9bc;
+  -webkit-text-fill-color:currentColor;
+  font-size:clamp(1.15rem,1.52vw,1.42rem);
+  line-height:1.2;
+  font-style:normal;
+  text-decoration:none;
+}
+main .dedication-preview .dedication-names a:is(:focus-visible,:hover) {
+  color:#fff;
+  text-decoration:underline;
+  text-underline-offset:.24em;
+}
+@media (max-width:900px) {
+  main .dedication-preview .dedication-names { padding-top:1.8rem; border-top:1px solid #ffffff42; }
+}
+@media (max-width:500px) {
+  main .dedication-preview .dedication-names { gap:.75rem .85rem; }
+  main .dedication-preview .dedication-names a { font-size:1.07rem; }
+}
