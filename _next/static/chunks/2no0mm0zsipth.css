@@ -748,46 +748,123 @@ crbf-news-post { display:block; }
     left:0; top:0;
     width:min(220px,100%);
     aspect-ratio:300/112;
-    background:url("/crbf-website-preview/images/crbf-logo.png") left top / 100% auto no-repeat;
+    background:var(--crbf-logo-art) left top / 100% auto no-repeat;
     clip-path:inset(0 0 0 69%);
     filter:brightness(1.22) saturate(1.28);
     pointer-events:none;
   }
 }
 
-/* The anniversary seal sits beside the wordmark in both navigation layouts. */
+/* Apply one gold finish to the original footprints and anniversary seal. */
+:root {
+  --crbf-logo-art: url("/crbf-website-preview/images/crbf-logo.png");
+  --crbf-light-gold: #c6b28a;
+  --crbf-gold-finish:
+    radial-gradient(ellipse 69% 60% at 10% 5%, #eadfc3, transparent 87%),
+    radial-gradient(ellipse 70% 48% at 92% 97%, #e4d5b1, transparent),
+    linear-gradient(135deg, #d7c7a5 2%, #b29c72 44%, var(--crbf-light-gold) 60%, #d3bf93 86%);
+}
+@supports (mask-image: linear-gradient(white, white)) or (-webkit-mask-image: linear-gradient(white, white)) {
+  .site-header .brand-symbol::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .site-header .brand-symbol::after,
+  .footer-main > div:first-child::before {
+    background: var(--crbf-gold-finish);
+    background-size: 31% 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+    -webkit-mask: var(--crbf-logo-art) left top / 100% 100% no-repeat;
+    mask: var(--crbf-logo-art) left top / 100% 100% no-repeat;
+    filter: none;
+  }
+}
+@supports (background-clip: text) {
+  .site-header .brand-name {
+    background-image: var(--crbf-gold-finish);
+    /* Keep the fine lettering legible on white without changing the hue. */
+    filter: brightness(.68);
+  }
+}
 .site-header .anniversary-seal {
   --seal-size: 110px;
   flex: 0 0 var(--seal-size);
   width: var(--seal-size);
   height: var(--seal-size);
+  margin-left: clamp(18px,2vw,34px);
+  margin-right: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   text-align: center;
-  color: #55472d;
-  background: #fcfaf5;
-  border-radius: 50%;
-  border: 1px solid #ba9f67;
-  box-shadow: inset 0 0 0 4px #fcfaf5, inset 0 0 0 5px #e5d9bf;
-  margin-left: clamp(18px,2vw,34px);
-  margin-right: auto;
   font-size: var(--seal-size);
+  color: #fff;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 25deg, #a28d66, #f8edd5 10%, var(--crbf-light-gold) 18%, #9f885a 27%, #e4d5b5 40%, #faf4df 46%, #af9666 57%, var(--crbf-light-gold) 70%, #f5e8c9 81%, #a28d66);
+  box-shadow: 0 .018em .043em #7e6a4624, inset 0 0 0 .006em #93815e61;
+}
+.site-header .anniversary-seal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .034em;
+  border-radius: inherit;
+  border: .013em solid white;
+  background: var(--crbf-gold-finish);
+  box-shadow: inset 0 0 .055em #80683e36;
 }
 .site-header .anniversary-seal span {
-  font: 500 .405em/.83 var(--font-cormorant),Georgia,serif;
+  font: 600 .53em/.78 var(--font-cormorant),Georgia,serif;
   font-variant-numeric: lining-nums;
-  letter-spacing: -.06em;
-  padding-right: .05em;
-  color: #886c37;
+  letter-spacing: -.075em;
+  padding-right: .075em;
+  color: inherit;
+  text-shadow: 0 .018em .035em #66502da6, 0 0 .06em #75613d33;
 }
 .site-header .anniversary-seal small {
-  margin: .32em 0 .56em;
-  font: 700 .084em/1.23 var(--font-manrope),Arial,sans-serif;
+  position: relative;
+  margin: .18em 0 1.04em;
+  font: 800 .082em/1.19 var(--font-manrope),Arial,sans-serif;
+  color: #392f21;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .035em;
   white-space: nowrap;
+}
+.site-header .anniversary-seal small::before,
+.site-header .anniversary-seal small::after {
+  content: "";
+  position: absolute;
+  top: .48em;
+  width: 1.22em;
+  height: 1px;
+  background: #faf5e9;
+}
+.site-header .anniversary-seal small::before { left: .36em; }
+.site-header .anniversary-seal small::after { right: .36em; }
+.site-header .anniversary-seal::after {
+  content: "";
+  position: absolute;
+  width: .114em;
+  height: .148em;
+  right: 14.8%;
+  top: 21%;
+  background: #fff;
+  clip-path: polygon(50% 0,57% 31%,66% 42%,100% 50%,66% 58%,57% 69%,50% 100%,43% 69%,34% 58%,0 50%,34% 42%,43% 31%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .anniversary-seal::after { animation: anniversary-glint 1.15s ease-out .2s both; }
+  @keyframes anniversary-glint {
+    from { transform: scale(.35) rotate(-22deg); opacity: .45; }
+    48% { transform: scale(1.22) rotate(4deg); opacity: 1; }
+    to { transform: none; }
+  }
 }
 @media (min-width:1101px) and (max-width:1750px) {
   .site-header { padding-inline:clamp(22px,7vw - 58px,68px); }
@@ -818,8 +895,19 @@ crbf-news-post { display:block; }
 @media (max-width:340px) {
   .site-header .menu-button { padding-inline:8px; }
 }
-@media (forced-colors:active) {
-  .site-header .anniversary-seal { border:2px solid CanvasText; }
+@media (forced-colors:active), print {
+  .site-header .brand-symbol::after { display: none; }
+  .site-header .brand-name { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; filter: none; }
+  .site-header .anniversary-seal {
+    border: 2px solid currentColor;
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .site-header .anniversary-seal small { color: inherit; }
+  .site-header .anniversary-seal span { text-shadow: none; }
+  .site-header .anniversary-seal::before, .site-header .anniversary-seal::after,
+  .site-header .anniversary-seal small::before, .site-header .anniversary-seal small::after { display: none; }
 }
 
 /* Foundation vision, between the three pillars and Our impact. */
