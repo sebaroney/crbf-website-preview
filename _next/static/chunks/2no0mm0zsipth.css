@@ -860,11 +860,7 @@ crbf-news-post { display:block; }
 .home-vision + .impact { padding-top: clamp(52px, 6.3vw, 96px); }
 
 /* Home page support programmes */
-main .support-feature:has(+ .fergus-support) {
-  padding-block:clamp(48px,5.4vw,82px);
-  border-bottom:0;
-}
-main .fergus-support {
+main :is(.jack-support,.fergus-support) {
   display:grid;
   grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
   align-items:center;
@@ -874,10 +870,10 @@ main .fergus-support {
   background:var(--crbf-paper);
   border-block:1px solid var(--crbf-rule);
 }
-.fergus-support .support-copy { max-width:670px; }
-.fergus-support .support-copy h2 { text-wrap:balance; }
-.fergus-support .support-copy > p { max-width:60ch; }
-.fergus-support img {
+:is(.jack-support,.fergus-support) .support-copy { max-width:670px; }
+:is(.jack-support,.fergus-support) .support-copy h2 { text-wrap:balance; }
+:is(.jack-support,.fergus-support) .support-copy > p { max-width:60ch; }
+:is(.jack-support,.fergus-support) img {
   display:block;
   justify-self:center;
   width:min(100%,300px);
@@ -886,11 +882,17 @@ main .fergus-support {
   outline:3px solid #d8b968;
   outline-offset:5px;
 }
-.fergus-support .button-row { gap:1.4rem; flex-wrap:wrap; }
-.fergus-support .text-link { text-decoration:underline; text-underline-offset:.25em; }
+:is(.jack-support,.fergus-support) .button-row { gap:1.4rem; flex-wrap:wrap; }
+:is(.jack-support,.fergus-support) .text-link { text-decoration:underline; text-underline-offset:.25em; }
+.jack-support .priority-link { text-decoration:none; }
+.jack-support .priority-link:focus-visible { text-decoration:underline; }
+main .jack-support {
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);
+  border-bottom:0;
+}
 @media (max-width:760px) {
-  main .fergus-support { grid-template-columns:1fr; gap:38px; }
-  .fergus-support img { grid-row:1; width:min(60vw,240px); }
+  main :is(.jack-support,.fergus-support) { grid-template-columns:1fr; gap:38px; }
+  :is(.jack-support,.fergus-support) img { grid-row:1; width:min(60vw,240px); }
 }
 
 /* Compact text links in the home page Dedication Wall preview. */
