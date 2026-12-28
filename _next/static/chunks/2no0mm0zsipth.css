@@ -784,7 +784,9 @@ crbf-news-post { display:block; }
 }
 @supports (background-clip: text) {
   .site-header .brand-name {
-    background-image: linear-gradient(110deg, #77684e, #887654 32%, #988461 50%, #887654 68%, #78694d);
+    background-image: var(--crbf-gold-finish);
+    /* Keep the fine lettering legible on white without changing the hue. */
+    filter: brightness(.68);
   }
 }
 .site-header .anniversary-seal {
@@ -895,7 +897,7 @@ crbf-news-post { display:block; }
 }
 @media (forced-colors:active), print {
   .site-header .brand-symbol::after { display: none; }
-  .site-header .brand-name { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; }
+  .site-header .brand-name { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; filter: none; }
   .site-header .anniversary-seal {
     border: 2px solid currentColor;
     color: CanvasText;
